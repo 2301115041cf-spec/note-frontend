@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes Frontend</title>
+
+  <!-- Vue.js -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+  <!-- Axios -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+  <h1>メモ一覧</h1>
+
+  <div id="app">
+    <ul>
+      <li v-for="note in notes" :key="note.tel">
+        {{ note.name }} : {{ note.tel }}
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    // 授業資料（第13〜15回）を参考に作成
+    // バックエンドAPIからデータを取得し一覧表示するフロントエンド
+
+    new Vue({
+      el: "#app",
+      data: {
+        notes: []
+      },
+      mounted() {
+        axios.get("http://localhost:3000/notes_from_b")
+          .then(response => {
+            this.notes = response.data;
+          })
+          .catch(error => {
+            console.error(error);
+          });
+      }
+    });
+  </script>
+
+</body>
+</html>
